@@ -72,16 +72,45 @@ Jentic is an AI infrastructure company building the agentic knowledge layer for 
 
 Everything profiled for Jentic is published on APIs.io rather than in this repository. Start at the provider page — **[apis.io/providers/jentic/](https://apis.io/providers/jentic/)** — or go straight to one of the APIs or properties below.
 
-### APIs (8)
+### APIs (37)
 
 - [Jentic Remote MCP Server](https://apis.io/apis/jentic/jentic-mcp/) — The Jentic Remote MCP Server is the hosted Model Context Protocol endpoint that exposes the Jentic catalog to MCP-capable clients (Claude Desktop, ChatGPT,…
 - [Arazzo Engine](https://apis.io/apis/jentic/arazzo-engine/) — Open-source Python engine that executes Arazzo workflow specifications alongside OpenAPI operation definitions. Powers the Jentic platform's workflow…
 - [Jentic Standard Agent](https://apis.io/apis/jentic/standard-agent/) — Open-source composable reasoning agent framework that plans, acts, and recovers from failures, preconfigured with Jentic tools and a ReWOO reasoning loop.…
 - [Jentic Mini](https://apis.io/apis/jentic/jentic-mini/) — Free, open-source, self-hosted API execution layer that sits between an agent and the outside world. The agent says what it wants to do and Jentic Mini…
 - [Jentic API AI-Readiness Framework (JAIRF)](https://apis.io/apis/jentic/jairf/) — Technical specification for evaluating how interpretable, operable, and trustworthy an API is for AI systems and autonomous agents. Defines the signals,…
-- [Jentic Authentication API](https://apis.io/apis/jentic/jentic-authentication-api/) — Registration and API key management for accessing the Jentic platform.
-- [Jentic Execution API](https://apis.io/apis/jentic/jentic-execution-api/) — Load execution details and execute API operations or Arazzo workflows with managed authentication and credential injection.
 - [Jentic Search API](https://apis.io/apis/jentic/jentic-search-api/) — Semantic search over the Jentic API and workflow catalog using natural language queries.
+- [Jentic Access Requests API](https://apis.io/apis/jentic/jentic-access-requests-api/) — Actor-agnostic, multi-item access-request surface (Core / Access bounded context). When an agent's brokered call is rejected by a permission rule — or the…
+- [Jentic Actors API](https://apis.io/apis/jentic/jentic-actors-api/) — Unified actor directory — a lightweight read-only view across all actor types (users, agents, service accounts). Returns ID-to-name mappings for UI cache…
+- [Jentic Agent Registration API](https://apis.io/apis/jentic/jentic-agent-registration-api/) — Dynamic agent registration (RFC 7591-style) — register a new agent client, poll registration status, update, or delete a registration.
+- [Jentic Agents API](https://apis.io/apis/jentic/jentic-agents-api/) — Agent actors — autonomous principals that call the Broker. Covers the agent lifecycle (list, read, approve / deny, enable / disable, archive) and the…
+- [Jentic API Operations API](https://apis.io/apis/jentic/jentic-api-operations-api/) — Sub-resource of **APIs** (Registry bounded context). Enumerate the operations exposed by a registered API — either the live (`current_revision_id`) view or…
+- [Jentic API Spec API](https://apis.io/apis/jentic/jentic-api-spec-api/) — Sub-resource of **APIs** (Registry bounded context). Download the underlying OpenAPI document for a registered API — either the live (`current_revision_id`)…
+- [Jentic APIs API](https://apis.io/apis/jentic/jentic-apis-api/) — The `Api` aggregate root — what APIs are registered for this deployment, addressable by the loose `(vendor, name, version)` tuple. Every successful import…
+- [Jentic Audit API](https://apis.io/apis/jentic/jentic-audit-api/) — Append-only administrative audit trail — who did what, when. Distinct from `Executions` (brokered upstream calls); this records control-plane mutations.
+- [Jentic Catalog API](https://apis.io/apis/jentic/jentic-catalog-api/) — The public API **catalog** — a registry-side browse/preview/import surface over the Jentic public-APIs GitHub manifest. Powers the Discover experience: list…
+- [Jentic Configuration API](https://apis.io/apis/jentic/jentic-configuration-api/) — Runtime, DB-backed platform configuration. Lets an operator set, read, and list configuration that previously required hand-editing backend YAML and…
+- [Jentic Credentials API](https://apis.io/apis/jentic/jentic-credentials-api/) — Part of the **Core / Access** bounded context — the authoritative record of "who can call what, with which secret". A `Credential` is the auth secret +…
+- [Jentic Discovery API](https://apis.io/apis/jentic/jentic-discovery-api/) — Unauthenticated metadata discovery — the JWKS document and OAuth authorization server metadata under `/.well-known/*`.
+- [Jentic Events API](https://apis.io/apis/jentic/jentic-events-api/) — Curated, severity-tagged event stream surfaced to dashboards and operators. Each event is either **informational** (no action required, e.g.…
+- [Jentic Executions API](https://apis.io/apis/jentic/jentic-executions-api/) — Append-only audit log of every Broker call (sync or async) — timing, status, trace IDs, and the upstream API reference (`vendor:name:version`). Bodies are…
+- [Jentic Identity API](https://apis.io/apis/jentic/jentic-identity-api/) — Identity introspection for the calling principal (human, agent, or service account) — `GET /me` returns the resolved subject, scopes, and permissions behind…
+- [Jentic Inspect API](https://apis.io/apis/jentic/jentic-inspect-api/) — Resolve a single registered operation to its full structural detail — parameters, response schema, security scheme, server URL. Heavier than `Lookup` (which…
+- [Jentic Jobs API](https://apis.io/apis/jentic/jentic-jobs-api/) — In-flight async-job tracker for both Registry import jobs and Broker async-execution jobs — one uniform `Job` shape keyed by `kind`. Lifecycle only —…
+- [Jentic MCP API](https://apis.io/apis/jentic/jentic-mcp-api/) — MCP (Model Context Protocol) transport reporting. The `jentic mcp` stdio server terminates all MCP protocol traffic locally; the control plane only sees…
+- [Jentic Monitoring API](https://apis.io/apis/jentic/jentic-monitoring-api/) — Dashboard-oriented aggregation endpoints — execution volume, success/failure ratios, and top operations over a bounded time window. Results are cached…
+- [Jentic Notes API](https://apis.io/apis/jentic/jentic-notes-api/) — Free-form annotations attached to registry resources — an `Api`, an `ApiRevision`, a registered `operation_id`, an `ExecutionRecord`, or a `Credential`.…
+- [Jentic OAuth API](https://apis.io/apis/jentic/jentic-oauth-api/) — OAuth 2.0 / OIDC endpoints exposed by the platform authorization server — the authorize, token, introspection, revocation, and assertion-mint endpoints plus…
+- [Jentic OAuth Clients API](https://apis.io/apis/jentic/jentic-oauth-clients-api/) — Admin-managed registry of third-party OAuth clients (confidential, secret-bearing). Registered clients integrate with Jentic One via the standard…
+- [Jentic Overlays API](https://apis.io/apis/jentic/jentic-overlays-api/) — OpenAPI Overlay 1.0 (`https://spec.openapis.org/overlay/v1.0.0`) documents that correct an imported spec without rewriting it. Overlays capture wrong…
+- [Jentic Permissions API](https://apis.io/apis/jentic/jentic-permissions-api/) — Part of the **Admin / Audit** bounded context — the catalogue of grantable permission strings. Permissions are namespaced `resource:action` strings…
+- [Jentic Service Accounts API](https://apis.io/apis/jentic/jentic-service-accounts-api/) — Machine principals for non-interactive integrations — lifecycle (create, list, read, approve / deny, enable / disable, archive) mirroring the agent surface.
+- [Jentic System API](https://apis.io/apis/jentic/jentic-system-api/) — Operational endpoints for service health and platform tooling. Not part of any bounded context — surfaced here so orchestrators and load balancers have a…
+- [Jentic Toolkit Credentials API](https://apis.io/apis/jentic/jentic-toolkit-credentials-api/) — Sub-resource of **Toolkits** (Core / Access bounded context). A toolkit doesn't own credentials directly — it **binds** to credentials that already exist in…
+- [Jentic Toolkit Keys API](https://apis.io/apis/jentic/jentic-toolkit-keys-api/) — Sub-resource of **Toolkits** (Core / Access bounded context). A toolkit can hold many API keys at once — different agents, machines, or environments…
+- [Jentic Toolkit Permissions API](https://apis.io/apis/jentic/jentic-toolkit-permissions-api/) — Sub-resource of **Toolkits** (Core / Access bounded context). The fine-grained PBAC tier — per-`(toolkit, credential)` allow / deny / require-approval rules…
+- [Jentic Toolkits API](https://apis.io/apis/jentic/jentic-toolkits-api/) — Part of the **Core / Access** bounded context — a `Toolkit` is a scoped bundle of credentials and permissions issued to an agent or service. This tag covers…
+- [Jentic Users API](https://apis.io/apis/jentic/jentic-users-api/) — Part of the **Admin / Audit** bounded context — the human roster of the organisation. One organisation, many users; admin surfaces here cover create / list…
 
 ### Published properties
 
@@ -107,13 +136,36 @@ Which operations an agent can call, which act, and which need a human in the loo
 
 - [Jentic Agentic Access](https://apis.io/agentic-access/jentic/jentic-agentic-access/)
 
-#### JSON Schema (3)
+#### JSON Schema (109)
 
 The data models the API reads and writes.
 
+- [AccessRequestFileRequest](https://apis.io/schemas/jentic/jentic-access-request-file-request/)
+- [AccessRequestListResponse](https://apis.io/schemas/jentic/jentic-access-request-list-response/)
+- [AccessRequestResponse](https://apis.io/schemas/jentic/jentic-access-request-response/)
+- [ActorListResponse](https://apis.io/schemas/jentic/jentic-actor-list-response/)
 - [Jentic Agent](https://apis.io/schemas/jentic/jentic-agent/)
-- [Jentic Operation](https://apis.io/schemas/jentic/jentic-operation/)
-- [Jentic Workflow](https://apis.io/schemas/jentic/jentic-workflow/)
+- [AgentCreateRequest](https://apis.io/schemas/jentic/jentic-agent-create-request/)
+- [AgentPatchRequest](https://apis.io/schemas/jentic/jentic-agent-patch-request/)
+- [AgentResponse](https://apis.io/schemas/jentic/jentic-agent-response/)
+- [AmendRequest](https://apis.io/schemas/jentic/jentic-amend-request/)
+- [ApiImportRequest](https://apis.io/schemas/jentic/jentic-api-import-request/)
+- [ApiImportResponse](https://apis.io/schemas/jentic/jentic-api-import-response/)
+- [ApiKeyCreateRequest](https://apis.io/schemas/jentic/jentic-api-key-create-request/)
+- [ApiKeyInfoResponse](https://apis.io/schemas/jentic/jentic-api-key-info-response/)
+- [ApiKeyUpdateRequest](https://apis.io/schemas/jentic/jentic-api-key-update-request/)
+- [ApiListResponse](https://apis.io/schemas/jentic/jentic-api-list-response/)
+- [ApiResponse](https://apis.io/schemas/jentic/jentic-api-response/)
+- [ApiUpdateRequest](https://apis.io/schemas/jentic/jentic-api-update-request/)
+- [AuditListResponse](https://apis.io/schemas/jentic/jentic-audit-list-response/)
+- [AuditResponse](https://apis.io/schemas/jentic/jentic-audit-response/)
+- [CatalogEntryResponse](https://apis.io/schemas/jentic/jentic-catalog-entry-response/)
+- [CatalogListResponse](https://apis.io/schemas/jentic/jentic-catalog-list-response/)
+- [CatalogRefreshResponse](https://apis.io/schemas/jentic/jentic-catalog-refresh-response/)
+- [CatalogSnoozeRequest](https://apis.io/schemas/jentic/jentic-catalog-snooze-request/)
+- [CreateAdminRequest](https://apis.io/schemas/jentic/jentic-create-admin-request/)
+- [CredentialRedactedResponse](https://apis.io/schemas/jentic/jentic-credential-redacted-response/)
+- …and 84 more published on APIs.io
 
 #### JSON Structure (1)
 
@@ -155,6 +207,37 @@ Postman and Open Collection request collections.
 - [Jentic Authentication Execution API](https://apis.io/collections/jentic/postman-jentic-execution-api/)
 - [Jentic Authentication Search API](https://apis.io/collections/jentic/postman-jentic-search-api/)
 
+#### Overlays (32)
+
+OpenAPI overlays, including conversational phrasing for each operation.
+
+- [Jentic Access Requests Api Phrasing Overlay](https://apis.io/overlays/jentic/jentic-access-requests-api-phrasing-overlay/)
+- [Jentic Actors Api Phrasing Overlay](https://apis.io/overlays/jentic/jentic-actors-api-phrasing-overlay/)
+- [Jentic Agent Registration Api Phrasing Overlay](https://apis.io/overlays/jentic/jentic-agent-registration-api-phrasing-overlay/)
+- [Jentic Agents Api Phrasing Overlay](https://apis.io/overlays/jentic/jentic-agents-api-phrasing-overlay/)
+- [Jentic Api Operations Api Phrasing Overlay](https://apis.io/overlays/jentic/jentic-api-operations-api-phrasing-overlay/)
+- [Jentic Api Spec Api Phrasing Overlay](https://apis.io/overlays/jentic/jentic-api-spec-api-phrasing-overlay/)
+- [Jentic Apis Api Phrasing Overlay](https://apis.io/overlays/jentic/jentic-apis-api-phrasing-overlay/)
+- [Jentic Audit Api Phrasing Overlay](https://apis.io/overlays/jentic/jentic-audit-api-phrasing-overlay/)
+- [Jentic Catalog Api Phrasing Overlay](https://apis.io/overlays/jentic/jentic-catalog-api-phrasing-overlay/)
+- [Jentic Configuration Api Phrasing Overlay](https://apis.io/overlays/jentic/jentic-configuration-api-phrasing-overlay/)
+- [Jentic Credentials Api Phrasing Overlay](https://apis.io/overlays/jentic/jentic-credentials-api-phrasing-overlay/)
+- [Jentic Discovery Api Phrasing Overlay](https://apis.io/overlays/jentic/jentic-discovery-api-phrasing-overlay/)
+- [Jentic Events Api Phrasing Overlay](https://apis.io/overlays/jentic/jentic-events-api-phrasing-overlay/)
+- [Jentic Executions Api Phrasing Overlay](https://apis.io/overlays/jentic/jentic-executions-api-phrasing-overlay/)
+- [Jentic Identity Api Phrasing Overlay](https://apis.io/overlays/jentic/jentic-identity-api-phrasing-overlay/)
+- [Jentic Inspect Api Phrasing Overlay](https://apis.io/overlays/jentic/jentic-inspect-api-phrasing-overlay/)
+- [Jentic Jobs Api Phrasing Overlay](https://apis.io/overlays/jentic/jentic-jobs-api-phrasing-overlay/)
+- [Jentic Mcp Api Phrasing Overlay](https://apis.io/overlays/jentic/jentic-mcp-api-phrasing-overlay/)
+- [Jentic Monitoring Api Phrasing Overlay](https://apis.io/overlays/jentic/jentic-monitoring-api-phrasing-overlay/)
+- [Jentic Notes Api Phrasing Overlay](https://apis.io/overlays/jentic/jentic-notes-api-phrasing-overlay/)
+- [Jentic Oauth Api Phrasing Overlay](https://apis.io/overlays/jentic/jentic-oauth-api-phrasing-overlay/)
+- [Jentic Oauth Clients Api Phrasing Overlay](https://apis.io/overlays/jentic/jentic-oauth-clients-api-phrasing-overlay/)
+- [Jentic Overlays Api Phrasing Overlay](https://apis.io/overlays/jentic/jentic-overlays-api-phrasing-overlay/)
+- [Jentic Permissions Api Phrasing Overlay](https://apis.io/overlays/jentic/jentic-permissions-api-phrasing-overlay/)
+- [Jentic Search Api Phrasing Overlay](https://apis.io/overlays/jentic/jentic-search-api-phrasing-overlay/)
+- …and 7 more published on APIs.io
+
 #### Governance rules (2)
 
 Spectral rulesets for the provider's contracts.
@@ -162,12 +245,13 @@ Spectral rulesets for the provider's contracts.
 - [Jentic — jsonschema rules](https://apis.io/rules/jentic/jentic-jsonschema-spectral-rules/)
 - [Jentic API Rules](https://apis.io/rules/jentic/jentic-rules/)
 
-#### Security (2)
+#### Security (3)
 
 Authentication, trust centre, and vulnerability disclosure.
 
 - [Jentic Authentication](https://apis.io/security/jentic/jentic-authentication/)
 - [Jentic Domain Security](https://apis.io/security/jentic/jentic-domain-security/)
+- [Jentic Trust Center](https://apis.io/security/jentic/jentic-trust-center/)
 
 #### Plans and pricing (1)
 
@@ -197,34 +281,35 @@ Links to the company's own pages. This repository publishes no copy of their spe
 - [Support](https://docs.jentic.com/community/support/)
 - [Blog](https://jentic.com/blog)
 - [Security](https://docs.jentic.com/community/security/)
+- [Compliance](https://jentic.com/trust)
 - [Terms of service](https://jentic.com/terms)
 - [Privacy policy](https://jentic.com/privacy)
 - [GitHub](https://github.com/jentic)
 
 ## API Evangelist rating
 
-**Kin Score 52.2** — developing · rubric 0.25.0 · scored 2026-10-23
+**Kin Score 62.8** — strong · rubric 0.30.0 · scored 2026-12-05
 
 | Facet | Score |
 |---|---|
-| Discoverability | 61.7 |
-| Contract quality | 66.1 |
+| Discoverability | 68.3 |
+| Contract quality | 85.6 |
 | Contract governance | 27.3 |
-| Operational transparency | 23.7 |
+| Operational transparency | 21.4 |
 | Developer ergonomics | 62.4 |
-| Access clarity | 50.0 |
+| Access clarity | 76.6 |
 
-**Agent readiness 34.8** — agent-ready
+**Agent readiness 45.0** — agent-ready (gated down from agent-native)
 
 | Agent-readiness dimension | Result |
 |---|---|
 | Spec Presence | yes |
 | Agentic Access | derived (partial credit) |
-| Reversibility Documented | — |
+| Reversibility Documented | documented (partial credit) |
 | MCP Server | verified |
 | Auth Clarity | bearer (partial credit) |
 | Idempotency | — |
-| Error Semantics | — |
+| Error Semantics | verified |
 | OpenAPI Examples | verified |
 | Rate Limit Signal | derived (partial credit) |
 | Event Surface Described | — |
@@ -237,8 +322,13 @@ Links to the company's own pages. This repository publishes no copy of their spe
 | Protected Resource Metadata | — |
 | Dynamic Client Registration | — |
 | Agentic Commerce | — |
-| Pagination Ratio | na |
-| Operation Distinctiveness | na |
+| Pagination Ratio | partial |
+| Operation Distinctiveness | distinct |
+| MCP Tool Quality | full |
+| Onboarding Descriptor | — |
+| Dns Aid Index | na |
+| Markdown Negotiation | na |
+| Unattended Agent Grants | na |
 
 **Regulatory alignment 24.5** — Horizontal (data, software, accessibility, platform)
 
